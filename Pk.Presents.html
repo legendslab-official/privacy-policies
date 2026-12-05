@@ -124,9 +124,10 @@
     <h3>1.3 User Content &amp; Project Data</h3>
     <p>Your presentations and project files are stored securely to allow you to access them. We do not claim ownership of your content.</p>
 
-    <h3>1.4 AI Feature Processing</h3>
+    <h3>1.4 AI Feature Processing &amp; Offline Operation</h3>
     <ul>
-        <li><strong>AI &amp; Studio Tools (Local / Built-in Engine):</strong> All AI and Studio tools in the App run on a local/built-in engine. No external generative AI API is used, and no prompts or images are transmitted to any third-party generative AI service.</li>
+        <li><strong>Offline-First Design:</strong> PK.Presents is designed to work offline. The App does <strong>not</strong> call any external API except (a) our database (Google Firebase) for account authentication and project sync, and (b) our SMTP email sender for transactional emails (account verification, password reset, Pro upgrade, and support tickets). No external generative AI, image-processing, or rendering API is contacted.</li>
+        <li><strong>AI &amp; Studio Tools (Local / Built-in Engine):</strong> All AI and Studio tools in the App run on a local/built-in engine. No external generative AI API is used, and no prompts, images, or text are transmitted to any third-party generative AI service.</li>
         <li><strong>Local Processing (Background Removal, Image Sharpener &amp; OCR):</strong> In the <strong>Tauri Desktop</strong> app, Background Removal, Image Sharpener, and Optical Character Recognition (OCR) run <strong>100% on-device</strong>. In the <strong>Web</strong> version, if endpoints such as <code>/api/silueta-infer</code>, <code>/api/sr-infer</code>, or <code>/api/pdf-render</code> are used, the processing is strictly <strong>ephemeral and in-memory</strong> — no data is saved to any database or disk, and it is discarded immediately after the request is completed.</li>
     </ul>
 
@@ -137,7 +138,7 @@
     <p>To ensure security and stability, we automatically collect basic technical data for all users:</p>
     <ul>
         <li>IP Address, User-Agent, and Page URL (for rate-limiting and security audits).</li>
-        <li>Crash logs and error reports (to monitor stability and fix errors and improve performance).</li>
+        <li>Crash logs and error reports (to monitor stability, fix errors, and improve performance).</li>
     </ul>
 
     <h2>2. Third-Party Services</h2>
