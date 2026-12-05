@@ -89,7 +89,7 @@
                 <th>Application</th>
                 <td>PK.Presents (Desktop & Web App)</td>
                 <th>Effective Date</th>
-                <td>16-11-2026</td>
+                <td>12-12-2026</td>
             </tr>
             <tr>
                 <th>Entity</th>
@@ -126,15 +126,18 @@
 
     <h3>1.4 AI Feature Processing</h3>
     <ul>
-        <li><strong>Google Gemini API:</strong> When you use AI features to generate presentations, your text prompts or images are transmitted via encrypted HTTPS to the Google Gemini API. This data is processed ephemerally to generate the content and is not retained by us after the request is fulfilled.</li>
-        <li><strong>Local Processing (Background Removal &amp; OCR):</strong> Features like Background Removal (Silueta ONNX) and Optical Character Recognition (Tesseract.js) run <strong>entirely on your local device</strong>. Your images for these features are never uploaded to our servers.</li>
+        <li><strong>AI &amp; Studio Tools (Local / Built-in Engine):</strong> All AI and Studio tools in the App run on a local/built-in engine. No external generative AI API is used, and no prompts or images are transmitted to any third-party generative AI service.</li>
+        <li><strong>Local Processing (Background Removal, Image Sharpener &amp; OCR):</strong> In the <strong>Tauri Desktop</strong> app, Background Removal, Image Sharpener, and Optical Character Recognition (OCR) run <strong>100% on-device</strong>. In the <strong>Web</strong> version, if endpoints such as <code>/api/silueta-infer</code>, <code>/api/sr-infer</code>, or <code>/api/pdf-render</code> are used, the processing is strictly <strong>ephemeral and in-memory</strong> — no data is saved to any database or disk, and it is discarded immediately after the request is completed.</li>
     </ul>
 
-    <h3>1.5 Technical &amp; Diagnostic Data</h3>
+    <h3>1.5 Camera &amp; Microphone</h3>
+    <p>The App offers a <strong>Present &amp; Record</strong> feature (via <code>navigator.mediaDevices.getUserMedia</code>). Camera and Microphone access is requested <strong>only when you explicitly start a slide recording</strong>, and the recorded video is saved <strong>locally on your own device</strong> — it is never uploaded to our servers.</p>
+
+    <h3>1.6 Technical &amp; Diagnostic Data</h3>
     <p>To ensure security and stability, we automatically collect basic technical data for all users:</p>
     <ul>
         <li>IP Address, User-Agent, and Page URL (for rate-limiting and security audits).</li>
-        <li>Crash logs and error reports (to fix bugs and improve performance).</li>
+        <li>Crash logs and error reports (to monitor stability and fix errors and improve performance).</li>
     </ul>
 
     <h2>2. Third-Party Services</h2>
@@ -151,19 +154,14 @@
             <td>Name, Email, UID, Projects, Phone, TID (Pro users only)</td>
         </tr>
         <tr>
-            <td>Google Gemini API</td>
-            <td>AI Presentation Generation</td>
-            <td>Text Prompts / Images (Ephemeral)</td>
-        </tr>
-        <tr>
-            <td>Email Providers (e.g., Resend, Brevo)</td>
-            <td>Transactional Emails (OTP, Password Reset)</td>
+            <td>Email Providers (Resend, Brevo, Gmail SMTP)</td>
+            <td>Account verification, Password Reset, Pro Upgrade &amp; Support Ticket emails</td>
             <td>Email Address, Name</td>
         </tr>
         <tr>
-            <td>Google Fonts &amp; Unsplash</td>
-            <td>UI Assets &amp; Images</td>
-            <td>IP Address, User-Agent (via browser)</td>
+            <td>Have I Been Pwned (k-anonymity)</td>
+            <td>Weak password check during registration/password reset</td>
+            <td>Only the first 5 characters of the password hash (full password is never sent)</td>
         </tr>
     </table>
     <p>We do not sell your personal data to any third party.</p>
